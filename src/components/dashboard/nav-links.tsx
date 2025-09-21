@@ -29,7 +29,7 @@ export function NavLinks() {
   return (
     <SidebarMenu>
       {navItems.map((item) => (
-        <SidebarMenuItem key={item.href}>
+        <SidebarMenuItem key={item.href} className="md:hidden">
           <SidebarMenuButton
             asChild
             isActive={pathname === item.href}

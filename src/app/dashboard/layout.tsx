@@ -21,67 +21,76 @@ export default function DashboardLayout({
 }) {
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex">
-        <Sidebar
-          variant="sidebar"
-          collapsible="icon"
-          className="bg-sidebar text-sidebar-foreground border-r border-sidebar-border"
-        >
-          <SidebarHeader>
+      <div className="min-h-screen flex flex-col">
+        <header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-6">
+          <div className="flex items-center gap-6">
             <Logo />
-          </SidebarHeader>
-          <SidebarContent className="p-2">
-            <NavLinks />
-          </SidebarContent>
-          <SidebarFooter>
-            <UserNav />
-          </SidebarFooter>
-        </Sidebar>
-
-        <div className="flex-1 flex flex-col">
-          <header className="sticky top-0 z-10 flex h-20 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-6">
-            <div className="md:hidden">
+            <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+              <Link
+                href="/dashboard"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Dashboard
+              </Link>
+              <Link
+                href="/dashboard/projects"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Projects
+              </Link>
+              <Link
+                href="/dashboard/teams"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Teams
+              </Link>
+              <Link
+                href="/dashboard/portfolio"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Portfolio
+              </Link>
+              <Link
+                href="/dashboard/settings"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Settings
+              </Link>
+            </nav>
+          </div>
+          <div className="flex items-center gap-4">
+             <div className="md:hidden">
               <SidebarTrigger />
             </div>
-            <div className="hidden md:block">{/* Placeholder */}</div>
-            <div className="flex items-center gap-4 ml-auto">
-              <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-                <Link
-                  href="#"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Explore
-                </Link>
-                <Link
-                  href="/dashboard/projects"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Projects
-                </Link>
-                <Link
-                  href="/dashboard/teams"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Teams
-                </Link>
-                <Link
-                  href="/dashboard/portfolio"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Profile
-                </Link>
-              </nav>
-              <div className="flex items-center gap-4">
-                <Button variant="ghost" asChild>
-                  <Link href="#">Log In</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/onboarding">Get Started</Link>
-                </Button>
-              </div>
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" asChild>
+                <Link href="#">Log In</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/onboarding">Get Started</Link>
+              </Button>
             </div>
-          </header>
-          <main className="flex-1 p-6 lg:p-8 bg-background">
+            <UserNav />
+          </div>
+        </header>
+        <div className="flex-1 flex">
+          <Sidebar
+            variant="sidebar"
+            collapsible="icon"
+            className="bg-sidebar text-sidebar-foreground border-r border-sidebar-border"
+          >
+            <SidebarHeader className="md:hidden">
+              <Logo />
+            </SidebarHeader>
+            <SidebarContent className="p-2">
+              <NavLinks />
+            </SidebarContent>
+            <SidebarFooter>
+              {/* Sidebar footer content can go here if needed */}
+            </SidebarFooter>
+          </Sidebar>
+
+          <main className="flex-1 p-6 lg:p-8 bg-background overflow-auto">
             {children}
           </main>
         </div>

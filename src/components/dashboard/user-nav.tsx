@@ -9,34 +9,23 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useSidebar } from '@/components/ui/sidebar';
 
 export default function UserNav() {
-  const { state } = useSidebar();
-  const isCollapsed = state === 'collapsed';
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          className={`relative h-10 w-full flex items-center justify-start gap-2 p-2 ${
-            isCollapsed ? 'justify-center w-10' : ''
-          }`}
+          className='relative h-10 w-10 rounded-full'
         >
-          <Avatar className="h-8 w-8">
+          <Avatar className="h-10 w-10">
             <AvatarImage
               src="https://picsum.photos/seed/user-avatar/40/40"
               alt="@shadcn"
             />
             <AvatarFallback>JD</AvatarFallback>
           </Avatar>
-          {!isCollapsed && (
-            <div className="text-left">
-              <p className="text-sm font-medium">Jane Doe</p>
-              <p className="text-xs text-muted-foreground">jane.doe@example.com</p>
-            </div>
-          )}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
