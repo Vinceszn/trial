@@ -90,7 +90,7 @@ export default function InterestsPage() {
   const handleNext = () => {
     // In a real app, save this data
     console.log(selectedInterests);
-    router.push('/dashboard');
+    router.push('/onboarding/skills');
   };
   
   const handleBack = () => {
@@ -137,7 +137,7 @@ export default function InterestsPage() {
         <div className="flex items-center gap-4">
             <span className="text-sm text-muted-foreground">{selectedInterests.length}/{MAX_SELECTIONS} selected</span>
             <Button onClick={handleNext} disabled={!isSelectionValid}>
-                Finish & Go to Dashboard
+                Next Step
             </Button>
         </div>
       </div>

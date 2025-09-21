@@ -1,4 +1,6 @@
 import Logo from '@/components/logo';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function OnboardingLayout({
   children,
@@ -7,8 +9,11 @@ export default function OnboardingLayout({
 }) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center">
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <Logo />
+        <Button variant="ghost" asChild>
+            <Link href="/dashboard">Skip</Link>
+        </Button>
       </header>
       <main className="flex-grow flex items-center justify-center py-12">
         <div className="w-full max-w-4xl px-4">{children}</div>

@@ -32,7 +32,7 @@ export default function ProfilePage() {
   const onSubmit: SubmitHandler<ProfileFormValues> = (data) => {
     // In a real app, you would save this data.
     console.log(data);
-    router.push('/onboarding/skills');
+    router.push('/onboarding/interests');
   };
 
   return (
@@ -86,7 +86,7 @@ export default function ProfilePage() {
             />
           </CardContent>
           <CardFooter>
-            <Button type="submit">Next: Assess Your Skills</Button>
+            <Button type="submit">Next: Select Your Interests</Button>
           </CardFooter>
         </form>
       </Form>
