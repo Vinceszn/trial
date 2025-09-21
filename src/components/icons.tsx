@@ -2,7 +2,7 @@ import * as React from 'react';
 
 export const ChartIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
-    xmlns="http://www.w3.org/2000/svg"
+    xmlns="http://wwwpackage.json/2000/svg"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -58,3 +58,34 @@ export const DefiIcon = (props: React.SVGProps<SVGSVGElement>) => (
       <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
     </svg>
   );
+
+export const ContentCreationIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm3.5 11.5c-1.1 1.1-2.6 1.8-4.2 1.8-1.6 0-3.1-.7-4.2-1.8-.4-.4-.4-1 0-1.4s1-.4 1.4 0c.8.8 1.9 1.2 3 1.2s2.2-.4 3-1.2c.4-.4 1-.4 1.4 0s.4 1 0 1.4zm-9-4c.8-.8 1.9-1.2 3-1.2s2.2.4 3 1.2c.4.4 1 .4 1.4 0s.4-1 0-1.4C15.6 7.6 14.1 7 12.5 7s-3.1.6-4.2 1.7c-.4.4-.4 1 0 1.4s1 .4 1.4 0z" />
+    </svg>
+);
+
+export const RocketIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        {...props}
+    >
+        <path d="M4.5 11.5L12 2l7.5 9.5-7.5 9.5-7.5-9.5z" />
+        <path d="M12 22V12" />
+        <path d="M12 12L4.5 11.5" />
+        <path d="M12 12l7.5.5" />
+    </svg>
+);
