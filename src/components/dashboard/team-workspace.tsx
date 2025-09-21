@@ -167,7 +167,7 @@ export function TeamWorkspace() {
 
   const handleAddTask = (task: { title: string; priority: 'High' | 'Medium' | 'Low' }) => {
     const newTask: Task = {
-      id: `task-${Date.now()}`,
+      id: `task-${Date.now()}-${Math.random()}`,
       title: task.title,
       priority: task.priority,
     };
