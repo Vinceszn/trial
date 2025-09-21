@@ -107,7 +107,7 @@ export default function SkillsSelectionPage() {
   const handleNext = () => {
     // In a real app, save this data
     console.log(selectedSkills);
-    router.push('/dashboard');
+    router.push('/onboarding/availability');
   };
   
   const handleBack = () => {
