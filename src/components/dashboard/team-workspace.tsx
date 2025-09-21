@@ -18,6 +18,8 @@ import { Badge } from '../ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useState } from 'react';
 import { TeamChat } from './team-chat';
+import { CreateTaskDialog } from './create-task-dialog';
+
 
 const TeamSidebar = ({activeTab, setActiveTab} : {activeTab: string, setActiveTab: (tab: string) => void}) => (
     <aside className="w-64 bg-card/50 p-4 flex flex-col gap-4">
@@ -53,8 +55,7 @@ const TeamSidebar = ({activeTab, setActiveTab} : {activeTab: string, setActiveTa
     </aside>
 );
 
-
-const kanbanData = {
+const initialKanbanData = {
     todo: {
       title: 'To Do',
       tasks: [
@@ -79,12 +80,34 @@ const kanbanData = {
     },
 };
 
-const KanbanColumn = ({ title, tasks } : {title: string, tasks: any[]}) => (
+type Task = {
+  id: string;
+  title: string;
+  priority?: 'High' | 'Medium' | 'Low';
+  assignee?: string;
+};
+
+type KanbanColumnData = {
+  title: string;
+  tasks: Task[];
+};
+
+type KanbanState = {
+  todo: KanbanColumnData;
+  inProgress: KanbanColumnData;
+  done: KanbanColumnData;
+};
+
+
+const KanbanColumn = ({ title, tasks, children } : {title: string, tasks: any[], children?: React.ReactNode}) => (
     <div className="flex-1">
-        <h3 className="font-semibold text-lg mb-4 px-1">{title}</h3>
-        <div className="space-y-4 bg-muted/40 p-4 rounded-lg h-full">
+        <h3 className="font-semibold text-lg mb-4 px-1 flex items-center justify-between">
+            {title}
+            {children}
+        </h3>
+        <div className="space-y-4 bg-muted/40 p-4 rounded-lg h-full min-h-[300px]">
             {tasks.map((task) => (
-                <Card key={task.id}>
+                <Card key={task.id} className='cursor-grab active:cursor-grabbing'>
                     <CardContent className="p-4 space-y-2">
                         <p className="font-medium">{task.title}</p>
                         <div className="flex items-center justify-between text-sm">
@@ -108,6 +131,22 @@ const KanbanColumn = ({ title, tasks } : {title: string, tasks: any[]}) => (
 
 export function TeamWorkspace() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [kanbanData, setKanbanData] = useState<KanbanState>(initialKanbanData);
+
+  const handleAddTask = (task: { title: string; priority: 'High' | 'Medium' | 'Low' }) => {
+    const newTask: Task = {
+      id: `task-${Date.now()}`,
+      title: task.title,
+      priority: task.priority,
+    };
+    setKanbanData(prevData => ({
+        ...prevData,
+        todo: {
+            ...prevData.todo,
+            tasks: [newTask, ...prevData.todo.tasks],
+        },
+    }));
+  };
 
   const renderContent = () => {
     switch (activeTab) {
@@ -119,11 +158,13 @@ export function TeamWorkspace() {
                     <CardHeader>
                         <CardTitle>Task Board</CardTitle>
                         <CardDescription>
-                        Manage your project tasks with a Kanban-style board.
+                        Drag and drop tasks to manage your project workflow.
                         </CardDescription>
                     </CardHeader>
-                    <CardContent className="flex gap-6">
-                        <KanbanColumn title={kanbanData.todo.title} tasks={kanbanData.todo.tasks} />
+                    <CardContent className="flex gap-6 overflow-x-auto">
+                        <KanbanColumn title={kanbanData.todo.title} tasks={kanbanData.todo.tasks}>
+                            <CreateTaskDialog onAddTask={handleAddTask} />
+                        </KanbanColumn>
                         <KanbanColumn title={kanbanData.inProgress.title} tasks={kanbanData.inProgress.tasks} />
                         <KanbanColumn title={kanbanData.done.title} tasks={kanbanData.done.tasks} />
                     </CardContent>
