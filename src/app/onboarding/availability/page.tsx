@@ -48,7 +48,7 @@ export default function AvailabilityPage() {
   const handleComplete = () => {
     // In a real app, save this data
     console.log(availability);
-    router.push('/dashboard');
+    router.push('/onboarding/review');
   };
 
   const applyPreset = (preset: 'mornings' | 'evenings' | 'weekends') => {
@@ -89,9 +89,9 @@ export default function AvailabilityPage() {
           <CardDescription>How many hours per week can you dedicate to projects?</CardDescription>
         </CardHeader>
         <CardContent>
-          <RadioGroup className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RadioGroup defaultValue="10-20" className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {timeCommitmentOptions.map(option => (
-              <Label key={option.id} htmlFor={option.id} className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-accent/50 has-[:checked]:bg-accent/80 has-[:checked]:border-primary transition-colors">
+              <Label key={option.id} htmlFor={option.id} className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-primary/10 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors">
                 <RadioGroupItem value={option.id} id={option.id} />
                 {option.label}
               </Label>
@@ -147,17 +147,17 @@ export default function AvailabilityPage() {
           <CardDescription>What type of work environment do you prefer?</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-           <RadioGroup className="grid grid-cols-1 md:grid-cols-2 gap-4">
+           <RadioGroup defaultValue="flexible" className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {workStyleOptions.map(option => (
-              <Label key={option.id} htmlFor={`work-${option.id}`} className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-accent/50 has-[:checked]:bg-accent/80 has-[:checked]:border-primary transition-colors">
+              <Label key={option.id} htmlFor={`work-${option.id}`} className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-primary/10 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors">
                 <RadioGroupItem value={option.id} id={`work-${option.id}`} />
                 {option.label}
               </Label>
             ))}
           </RadioGroup>
-           <RadioGroup className="grid grid-cols-1 md:grid-cols-2 gap-4">
+           <RadioGroup defaultValue="async" className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {communicationOptions.map(option => (
-              <Label key={option.id} htmlFor={`comm-${option.id}`} className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-accent/50 has-[:checked]:bg-accent/80 has-[:checked]:border-primary transition-colors">
+              <Label key={option.id} htmlFor={`comm-${option.id}`} className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-primary/10 has-[:checked]:bg-primary/20 has-[:checked]:border-primary transition-colors">
                 <RadioGroupItem value={option.id} id={`comm-${option.id}`} />
                 {option.label}
               </Label>
@@ -172,7 +172,7 @@ export default function AvailabilityPage() {
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back
         </Button>
-        <Button onClick={handleComplete}>Complete Assessment</Button>
+        <Button onClick={handleComplete}>Review Profile</Button>
       </div>
     </div>
   );

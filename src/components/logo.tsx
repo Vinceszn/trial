@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { BrainCircuit } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function Logo({ className }: { className?: string }) {
@@ -11,8 +10,10 @@ export default function Logo({ className }: { className?: string }) {
         className
       )}
     >
-      <BrainCircuit className="h-6 w-6 text-primary" />
-      <span className="font-headline">TandemAI</span>
+      <div className="w-6 h-6 bg-primary rounded-sm flex items-center justify-center text-primary-foreground font-bold text-sm">
+        T
+      </div>
+      <span className="font-headline">Tandem</span>
     </Link>
   );
 }
