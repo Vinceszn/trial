@@ -115,7 +115,6 @@ export function TeamOverview() {
             </div>
             <div className='flex items-center gap-2'>
                 <Button variant="outline"><Edit /> Edit Project</Button>
-                <Button><Plus /> Add Task</Button>
             </div>
         </div>
       <Card className="bg-card/50">

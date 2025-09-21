@@ -8,33 +8,37 @@ import {
   Github,
   LayoutGrid,
   Bot,
+  Plus,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TeamOverview } from './team-overview';
 import { TeamManagementTabs } from './team-management-tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Badge } from '../ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useState } from 'react';
 
-const TeamSidebar = () => (
+const TeamSidebar = ({activeTab, setActiveTab} : {activeTab: string, setActiveTab: (tab: string) => void}) => (
     <aside className="w-64 bg-card/50 p-4 flex flex-col gap-4">
         <h2 className="text-lg font-semibold px-2">Marketing Team</h2>
          <nav className="flex flex-col gap-1">
-            <Button variant="ghost" className="justify-start gap-2 bg-primary/10 text-primary-foreground">
+            <Button variant={activeTab === 'overview' ? 'secondary' : 'ghost'} className="justify-start gap-2" onClick={() => setActiveTab('overview')}>
                 <LayoutGrid />
                 Overview
             </Button>
-            <Button variant="ghost" className="justify-start gap-2">
+            <Button variant={activeTab === 'tasks' ? 'secondary' : 'ghost'} className="justify-start gap-2" onClick={() => setActiveTab('tasks')}>
                 <KanbanSquare />
                 Tasks
             </Button>
-            <Button variant="ghost" className="justify-start gap-2">
+            <Button variant={activeTab === 'chat' ? 'secondary' : 'ghost'} className="justify-start gap-2" onClick={() => setActiveTab('chat')}>
                 <MessageCircle />
                 Chat
             </Button>
-            <Button variant="ghost" className="justify-start gap-2">
+            <Button variant={activeTab === 'integrations' ? 'secondary' : 'ghost'} className="justify-start gap-2" onClick={() => setActiveTab('integrations')}>
                 <Github />
                 Integrations
             </Button>
-            <Button variant="ghost" className="justify-start gap-2">
+            <Button variant={activeTab === 'ai-tools' ? 'secondary' : 'ghost'} className="justify-start gap-2" onClick={() => setActiveTab('ai-tools')}>
                 <Bot />
                 AI Tools
             </Button>
@@ -49,9 +53,63 @@ const TeamSidebar = () => (
 );
 
 
+const kanbanData = {
+    todo: {
+      title: 'To Do',
+      tasks: [
+        { id: 'task-1', title: 'Draft initial campaign concepts', priority: 'High' },
+        { id: 'task-2', title: 'Research competitor strategies', priority: 'Medium' },
+        { id: 'task-3', title: 'Define target audience segments', priority: 'High' },
+      ],
+    },
+    inProgress: {
+      title: 'In Progress',
+      tasks: [
+        { id: 'task-4', title: 'Develop visual identity for the campaign', assignee: 'https://picsum.photos/seed/casey/32/32' },
+        { id: 'task-5', title: 'Write copy for social media posts', assignee: 'https://picsum.photos/seed/alex/32/32' },
+      ],
+    },
+    done: {
+      title: 'Done',
+      tasks: [
+        { id: 'task-6', title: 'Finalize project budget' },
+        { id: 'task-7', title: 'Secure stakeholders approval for kickoff' },
+      ],
+    },
+};
+
+const KanbanColumn = ({ title, tasks } : {title: string, tasks: any[]}) => (
+    <div className="flex-1">
+        <h3 className="font-semibold text-lg mb-4 px-1">{title}</h3>
+        <div className="space-y-4 bg-muted/40 p-4 rounded-lg h-full">
+            {tasks.map((task) => (
+                <Card key={task.id}>
+                    <CardContent className="p-4 space-y-2">
+                        <p className="font-medium">{task.title}</p>
+                        <div className="flex items-center justify-between text-sm">
+                            {task.priority && (
+                                <Badge variant={task.priority === 'High' ? 'destructive' : 'secondary'} className="capitalize">{task.priority}</Badge>
+                            )}
+                            {task.assignee && (
+                                 <Avatar className="h-6 w-6">
+                                    <AvatarImage src={task.assignee} />
+                                    <AvatarFallback>{'A'}</AvatarFallback>
+                                </Avatar>
+                            )}
+                        </div>
+                    </CardContent>
+                </Card>
+            ))}
+             <Button variant="ghost" className="w-full">
+                <Plus className="mr-2 h-4 w-4" /> Add Task
+            </Button>
+        </div>
+    </div>
+);
+
+
 export function TeamWorkspace() {
-  // This would eventually be driven by the sidebar navigation
-  const activeTab = 'overview'; 
+  const [activeTab, setActiveTab] = useState('overview');
 
   const renderContent = () => {
     switch (activeTab) {
@@ -66,10 +124,10 @@ export function TeamWorkspace() {
                         Manage your project tasks with a Kanban-style board.
                         </CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-6 flex flex-col items-center justify-center text-center p-12">
-                        <KanbanSquare className='h-16 w-16 text-muted-foreground' />
-                        <p className="text-muted-foreground">A Kanban board is coming soon to help you manage tasks visually.</p>
-                        <Button>Plan Project</Button>
+                    <CardContent className="flex gap-6">
+                        <KanbanColumn title={kanbanData.todo.title} tasks={kanbanData.todo.tasks} />
+                        <KanbanColumn title={kanbanData.inProgress.title} tasks={kanbanData.inProgress.tasks} />
+                        <KanbanColumn title={kanbanData.done.title} tasks={kanbanData.done.tasks} />
                     </CardContent>
                 </Card>
             );
@@ -130,7 +188,7 @@ export function TeamWorkspace() {
 
   return (
     <div className="flex flex-row gap-6">
-       <TeamSidebar />
+       <TeamSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
        <main className="flex-1 space-y-6">
          {renderContent()}
        </main>
