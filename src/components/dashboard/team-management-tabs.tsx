@@ -6,9 +6,11 @@ import * as z from 'zod';
 import {
   aiTeamFormation,
   AiTeamFormationOutput,
-  aiRoleAssignment,
+} from '@/ai/flows/ai-team-formation';
+import {
+  suggestRoleAssignments,
   AIRoleAssignmentOutput,
-} from '@/ai/flows';
+} from '@/ai/flows/ai-role-assignment';
 import {
   Tabs,
   TabsContent,
@@ -126,7 +128,7 @@ export function TeamManagementTabs() {
           };
         });
 
-      const result = await aiRoleAssignment({
+      const result = await suggestRoleAssignments({
         projectGoals: data.projectGoals,
         desiredRoles: data.desiredRoles.split(',').map((r) => r.trim()),
         teamMemberSkills,
@@ -388,19 +390,4 @@ export function TeamManagementTabs() {
       </TabsContent>
     </Tabs>
   );
-}
-
-// Helper to use flows from client components
-const useAiFlows = () => {
-    return { aiTeamFormation, aiRoleAssignment };
-};
-
-// Add this to your AI flows index to export them correctly for client use
-// src/ai/flows/index.ts
-// export * from './ai-team-formation';
-// export * from './ai-role-assignment';
-// ...etc
-declare module '@/ai/flows' {
-    export { aiTeamFormation, AiTeamFormationOutput } from '@/ai/flows/ai-team-formation';
-    export { aiRoleAssignment, AIRoleAssignmentOutput } from '@/ai/flows/ai-role-assignment';
 }
