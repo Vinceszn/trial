@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-collaboration",
+      "description": "A diverse group of people collaborating around a computer screen.",
+      "imageUrl": "https://picsum.photos/seed/collab1/1200/800",
+      "imageHint": "team collaboration"
+    },
+    {
+      "id": "project-card-1",
+      "description": "Abstract visualization of data connections.",
+      "imageUrl": "https://picsum.photos/seed/proj1/600/400",
+      "imageHint": "data visualization"
+    },
+    {
+      "id": "project-card-2",
+      "description": "A person coding on a laptop with a focused expression.",
+      "imageUrl": "https://picsum.photos/seed/proj2/600/400",
+      "imageHint": "software development"
+    },
+    {
+      "id": "project-card-3",
+      "description": "A well-organized desk with a planner and stationery.",
+      "imageUrl": "https://picsum.photos/seed/proj3/600/400",
+      "imageHint": "project planning"
+    }
+  ]
 }
