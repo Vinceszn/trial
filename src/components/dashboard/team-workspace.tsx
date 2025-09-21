@@ -17,6 +17,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui
 import { Badge } from '../ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useState } from 'react';
+import { TeamChat } from './team-chat';
 
 const TeamSidebar = ({activeTab, setActiveTab} : {activeTab: string, setActiveTab: (tab: string) => void}) => (
     <aside className="w-64 bg-card/50 p-4 flex flex-col gap-4">
@@ -100,9 +101,6 @@ const KanbanColumn = ({ title, tasks } : {title: string, tasks: any[]}) => (
                     </CardContent>
                 </Card>
             ))}
-             <Button variant="ghost" className="w-full">
-                <Plus className="mr-2 h-4 w-4" /> Add Task
-            </Button>
         </div>
     </div>
 );
@@ -133,19 +131,7 @@ export function TeamWorkspace() {
             );
         case 'chat':
             return (
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Team Chat</CardTitle>
-                        <CardDescription>
-                        Real-time communication with your team members.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6 flex flex-col items-center justify-center text-center p-12">
-                        <MessageCircle className='h-16 w-16 text-muted-foreground' />
-                        <p className="text-muted-foreground">Real-time chat with file sharing is under development.</p>
-                        <Button>Start Discussion</Button>
-                    </CardContent>
-                </Card>
+                <TeamChat />
             );
         case 'integrations':
             return (
