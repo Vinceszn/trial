@@ -90,6 +90,18 @@
       "description": "A person giving a presentation on a stage.",
       "imageUrl": "https://picsum.photos/seed/event-3/80/80",
       "imageHint": "presentation stage"
+    },
+    {
+      "id": "explore-event-1",
+      "description": "People talking in a group at a conference.",
+      "imageUrl": "https://picsum.photos/seed/explore-1/600/400",
+      "imageHint": "conference discussion"
+    },
+    {
+      "id": "explore-event-2",
+      "description": "A person working on a laptop at a desk.",
+      "imageUrl": "https://picsum.photos/seed/explore-2/600/400",
+      "imageHint": "remote work"
     }
   ]
 }

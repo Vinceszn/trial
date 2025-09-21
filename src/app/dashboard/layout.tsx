@@ -24,6 +24,12 @@ export default function DashboardLayout({
             Dashboard
           </Link>
           <Link
+            href="/dashboard/explore"
+            className="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Explore
+          </Link>
+          <Link
             href="/dashboard/projects"
             className="text-muted-foreground transition-colors hover:text-foreground"
           >
