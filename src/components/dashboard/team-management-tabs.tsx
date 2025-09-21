@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -134,7 +135,8 @@ export function TeamManagementTabs() {
         teamMemberSkills,
       });
       setRoleResult(result);
-    } catch (error) {
+    } catch (error)
+ {
       toast({
         title: 'Role Assignment Error',
         description: 'Failed to assign roles. Please try again.',
