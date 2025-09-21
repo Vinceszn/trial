@@ -107,6 +107,7 @@ const KanbanColumn = ({
   columnId,
   onDragStart,
   onDrop,
+  onDragOver,
   children,
 }: {
   title: string;
@@ -114,11 +115,12 @@ const KanbanColumn = ({
   columnId: KanbanColumnId;
   onDragStart: (e: React.DragEvent<HTMLDivElement>, taskId: string, sourceColumnId: KanbanColumnId) => void;
   onDrop: (e: React.DragEvent<HTMLDivElement>, targetColumnId: KanbanColumnId) => void;
+  onDragOver: (e: React.DragEvent<HTMLDivElement>) => void;
   children?: React.ReactNode;
 }) => (
   <div
     className="flex-1"
-    onDragOver={(e) => e.preventDefault()}
+    onDragOver={onDragOver}
     onDrop={(e) => onDrop(e, columnId)}
   >
     <h3 className="font-semibold text-lg mb-4 px-1 flex items-center justify-between">
@@ -183,7 +185,12 @@ export function TeamWorkspace() {
     e.dataTransfer.setData('sourceColumnId', sourceColumnId);
   };
 
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+  };
+
   const handleDrop = (e: React.DragEvent<HTMLDivElement>, targetColumnId: KanbanColumnId) => {
+    e.preventDefault();
     const taskId = e.dataTransfer.getData('taskId');
     const sourceColumnId = e.dataTransfer.getData('sourceColumnId') as KanbanColumnId;
 
@@ -229,6 +236,7 @@ export function TeamWorkspace() {
                           tasks={kanbanData.todo.tasks}
                           onDragStart={handleDragStart}
                           onDrop={handleDrop}
+                          onDragOver={handleDragOver}
                         >
                             <CreateTaskDialog onAddTask={handleAddTask} />
                         </KanbanColumn>
@@ -238,6 +246,7 @@ export function TeamWorkspace() {
                           tasks={kanbanData.inProgress.tasks}
                           onDragStart={handleDragStart}
                           onDrop={handleDrop}
+                          onDragOver={handleDragOver}
                         />
                         <KanbanColumn
                            columnId="done"
@@ -245,6 +254,7 @@ export function TeamWorkspace() {
                            tasks={kanbanData.done.tasks}
                            onDragStart={handleDragStart}
                            onDrop={handleDrop}
+                           onDragOver={handleDragOver}
                          />
                     </CardContent>
                 </Card>
