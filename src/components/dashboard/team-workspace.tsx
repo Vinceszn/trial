@@ -98,34 +98,64 @@ type KanbanState = {
   done: KanbanColumnData;
 };
 
+type KanbanColumnId = keyof KanbanState;
 
-const KanbanColumn = ({ title, tasks, children } : {title: string, tasks: any[], children?: React.ReactNode}) => (
-    <div className="flex-1">
-        <h3 className="font-semibold text-lg mb-4 px-1 flex items-center justify-between">
-            {title}
-            {children}
-        </h3>
-        <div className="space-y-4 bg-muted/40 p-4 rounded-lg h-full min-h-[300px]">
-            {tasks.map((task) => (
-                <Card key={task.id} className='cursor-grab active:cursor-grabbing'>
-                    <CardContent className="p-4 space-y-2">
-                        <p className="font-medium">{task.title}</p>
-                        <div className="flex items-center justify-between text-sm">
-                            {task.priority && (
-                                <Badge variant={task.priority === 'High' ? 'destructive' : 'secondary'} className="capitalize">{task.priority}</Badge>
-                            )}
-                            {task.assignee && (
-                                 <Avatar className="h-6 w-6">
-                                    <AvatarImage src={task.assignee} />
-                                    <AvatarFallback>{'A'}</AvatarFallback>
-                                </Avatar>
-                            )}
-                        </div>
-                    </CardContent>
-                </Card>
-            ))}
-        </div>
+
+const KanbanColumn = ({
+  title,
+  tasks,
+  columnId,
+  onDragStart,
+  onDrop,
+  children,
+}: {
+  title: string;
+  tasks: Task[];
+  columnId: KanbanColumnId;
+  onDragStart: (e: React.DragEvent<HTMLDivElement>, taskId: string, sourceColumnId: KanbanColumnId) => void;
+  onDrop: (e: React.DragEvent<HTMLDivElement>, targetColumnId: KanbanColumnId) => void;
+  children?: React.ReactNode;
+}) => (
+  <div
+    className="flex-1"
+    onDragOver={(e) => e.preventDefault()}
+    onDrop={(e) => onDrop(e, columnId)}
+  >
+    <h3 className="font-semibold text-lg mb-4 px-1 flex items-center justify-between">
+      {title}
+      {children}
+    </h3>
+    <div className="space-y-4 bg-muted/40 p-4 rounded-lg h-full min-h-[300px]">
+      {tasks.map((task) => (
+        <Card
+          key={task.id}
+          draggable
+          onDragStart={(e) => onDragStart(e, task.id, columnId)}
+          className="cursor-grab active:cursor-grabbing"
+        >
+          <CardContent className="p-4 space-y-2">
+            <p className="font-medium">{task.title}</p>
+            <div className="flex items-center justify-between text-sm">
+              {task.priority && (
+                <Badge
+                  variant={task.priority === 'High' ? 'destructive' : 'secondary'}
+                  className="capitalize"
+                >
+                  {task.priority}
+                </Badge>
+              )}
+              {task.assignee && (
+                <Avatar className="h-6 w-6">
+                  <AvatarImage src={task.assignee} />
+                  <AvatarFallback>{'A'}</AvatarFallback>
+                </Avatar>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      ))}
     </div>
+  </div>
 );
 
 
@@ -147,6 +177,37 @@ export function TeamWorkspace() {
         },
     }));
   };
+  
+  const handleDragStart = (e: React.DragEvent<HTMLDivElement>, taskId: string, sourceColumnId: KanbanColumnId) => {
+    e.dataTransfer.setData('taskId', taskId);
+    e.dataTransfer.setData('sourceColumnId', sourceColumnId);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>, targetColumnId: KanbanColumnId) => {
+    const taskId = e.dataTransfer.getData('taskId');
+    const sourceColumnId = e.dataTransfer.getData('sourceColumnId') as KanbanColumnId;
+
+    if (!taskId || !sourceColumnId || sourceColumnId === targetColumnId) {
+      return;
+    }
+
+    setKanbanData(prevData => {
+      const sourceColumn = { ...prevData[sourceColumnId] };
+      const targetColumn = { ...prevData[targetColumnId] };
+
+      const taskToMove = sourceColumn.tasks.find(t => t.id === taskId);
+      if (!taskToMove) return prevData;
+
+      sourceColumn.tasks = sourceColumn.tasks.filter(t => t.id !== taskId);
+      targetColumn.tasks.push(taskToMove);
+
+      return {
+        ...prevData,
+        [sourceColumnId]: sourceColumn,
+        [targetColumnId]: targetColumn,
+      };
+    });
+  };
 
   const renderContent = () => {
     switch (activeTab) {
@@ -162,11 +223,29 @@ export function TeamWorkspace() {
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="flex gap-6 overflow-x-auto">
-                        <KanbanColumn title={kanbanData.todo.title} tasks={kanbanData.todo.tasks}>
+                        <KanbanColumn
+                          columnId="todo"
+                          title={kanbanData.todo.title}
+                          tasks={kanbanData.todo.tasks}
+                          onDragStart={handleDragStart}
+                          onDrop={handleDrop}
+                        >
                             <CreateTaskDialog onAddTask={handleAddTask} />
                         </KanbanColumn>
-                        <KanbanColumn title={kanbanData.inProgress.title} tasks={kanbanData.inProgress.tasks} />
-                        <KanbanColumn title={kanbanData.done.title} tasks={kanbanData.done.tasks} />
+                        <KanbanColumn
+                          columnId="inProgress"
+                          title={kanbanData.inProgress.title}
+                          tasks={kanbanData.inProgress.tasks}
+                          onDragStart={handleDragStart}
+                          onDrop={handleDrop}
+                        />
+                        <KanbanColumn
+                           columnId="done"
+                           title={kanbanData.done.title}
+                           tasks={kanbanData.done.tasks}
+                           onDragStart={handleDragStart}
+                           onDrop={handleDrop}
+                         />
                     </CardContent>
                 </Card>
             );
