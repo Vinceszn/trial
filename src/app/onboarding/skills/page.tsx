@@ -51,9 +51,9 @@ export default function SkillsPage() {
     }
   };
 
-  const handleFinish = () => {
+  const handleNext = () => {
     // In a real app, you would save the assessment results.
-    router.push('/dashboard');
+    router.push('/onboarding/interests');
   };
 
   return (
@@ -134,7 +134,7 @@ export default function SkillsPage() {
       </CardContent>
       {assessmentResult && (
         <CardFooter className="flex justify-end">
-            <Button onClick={handleFinish}>Finish Onboarding & Go to Dashboard</Button>
+            <Button onClick={handleNext}>Next: Select Your Interests</Button>
         </CardFooter>
       )}
     </Card>
