@@ -1,4 +1,5 @@
 
+
 import {
   Card,
   CardContent,
@@ -22,6 +23,7 @@ import {
   CheckCircle,
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { JoinTeamDialog } from '@/components/dashboard/join-team-dialog';
 
 const projectDetails = {
   id: '1',
@@ -32,6 +34,9 @@ const projectDetails = {
   tags: ['React', 'Next.js', 'Data Viz', 'Vercel', 'PostgreSQL', 'AI'],
   progress: 75,
 };
+
+const userSkills = ['React', 'Next.js', 'TypeScript', 'Node.js'];
+
 
 const teamMembers = [
   {
@@ -198,7 +203,7 @@ export default function ProjectDetailsPage({
                   </div>
                 </div>
               ))}
-              <Button className="w-full mt-4">Manage Team</Button>
+              <JoinTeamDialog projectSkills={projectDetails.tags} userSkills={userSkills} />
             </CardContent>
           </Card>
         </div>
