@@ -102,6 +102,12 @@
       "description": "A person working on a laptop at a desk.",
       "imageUrl": "https://picsum.photos/seed/explore-2/600/400",
       "imageHint": "remote work"
+    },
+    {
+      "id": "project-detail-banner",
+      "description": "Abstract colorful lines representing data flows or network connections.",
+      "imageUrl": "https://picsum.photos/seed/project-banner/1200/200",
+      "imageHint": "data flow"
     }
   ]
 }

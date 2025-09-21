@@ -38,6 +38,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import Link from 'next/link';
 
 const aiFormSchema = z.object({
   userSkills: z.string().min(3, 'Please list at least one skill.'),
@@ -155,7 +156,11 @@ export function ProjectDiscoveryTabs() {
                         </Badge>
                       ))}
                     </div>
-                    <Button className="w-full">View Project</Button>
+                    <Button asChild className="w-full">
+                      <Link href={`/dashboard/projects/${project.id}`}>
+                        View Project
+                      </Link>
+                    </Button>
                   </CardFooter>
                 </Card>
               ))}
