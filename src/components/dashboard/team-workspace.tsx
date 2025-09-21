@@ -202,10 +202,11 @@ export function TeamWorkspace() {
       const sourceColumn = { ...prevData[sourceColumnId] };
       const targetColumn = { ...prevData[targetColumnId] };
 
-      const taskToMove = sourceColumn.tasks.find(t => t.id === taskId);
-      if (!taskToMove) return prevData;
+      const taskToMoveIndex = sourceColumn.tasks.findIndex(t => t.id === taskId);
+      if (taskToMoveIndex === -1) return prevData;
 
-      sourceColumn.tasks = sourceColumn.tasks.filter(t => t.id !== taskId);
+      const [taskToMove] = sourceColumn.tasks.splice(taskToMoveIndex, 1);
+      
       targetColumn.tasks.push(taskToMove);
 
       return {
@@ -311,3 +312,5 @@ export function TeamWorkspace() {
     </div>
   );
 }
+
+  
