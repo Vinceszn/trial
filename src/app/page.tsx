@@ -62,7 +62,7 @@ export default function LandingPage() {
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <Logo />
         <Button asChild>
-          <Link href="/dashboard">Get Started</Link>
+          <Link href="/onboarding">Get Started</Link>
         </Button>
       </header>
 
@@ -80,7 +80,7 @@ export default function LandingPage() {
               </p>
               <div className="flex gap-4">
                 <Button size="lg" asChild>
-                  <Link href="/dashboard">Join Now</Link>
+                  <Link href="/onboarding">Join Now</Link>
                 </Button>
                 <Button size="lg" variant="secondary" asChild>
                   <Link href="#features">Learn More</Link>
@@ -142,7 +142,7 @@ export default function LandingPage() {
               and accelerate your career with TandemAI.
             </p>
             <Button size="lg" className="mt-8" asChild>
-              <Link href="/dashboard">Start Your First Project</Link>
+              <Link href="/onboarding">Start Your First Project</Link>
             </Button>
           </div>
         </section>
