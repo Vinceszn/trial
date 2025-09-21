@@ -1,10 +1,11 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Switch } from "@/components/ui/switch";
+import { SkillsAssessmentForm } from "@/components/dashboard/skills-assessment-form";
 
 
 export default function SettingsPage() {
@@ -48,6 +49,18 @@ export default function SettingsPage() {
                  <CardFooter className="border-t px-6 py-4">
                     <Button>Save Changes</Button>
                 </CardFooter>
+            </Card>
+
+            <Card id="skills-assessment">
+                <CardHeader>
+                    <CardTitle>Skills Assessment</CardTitle>
+                    <CardDescription>
+                        Re-assess your skills to get updated recommendations for roles and projects.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <SkillsAssessmentForm />
+                </CardContent>
             </Card>
 
             <Card>
