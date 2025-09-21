@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -23,6 +24,72 @@
       "description": "A well-organized desk with a planner and stationery.",
       "imageUrl": "https://picsum.photos/seed/proj3/600/400",
       "imageHint": "project planning"
+    },
+    {
+      "id": "dashboard-welcome",
+      "description": "Abstract background shapes for dashboard welcome banner.",
+      "imageUrl": "https://picsum.photos/seed/dash-welcome/400/200",
+      "imageHint": "abstract geometric"
+    },
+    {
+      "id": "dashboard-quick-team",
+      "description": "Placeholder for team icon in quick actions.",
+      "imageUrl": "https://picsum.photos/seed/dash-team/200/200",
+      "imageHint": "team icon"
+    },
+    {
+      "id": "dashboard-quick-portfolio",
+      "description": "Placeholder for portfolio icon in quick actions.",
+      "imageUrl": "https://picsum.photos/seed/dash-portfolio/200/200",
+      "imageHint": "portfolio icon"
+    },
+    {
+      "id": "dashboard-project-ai-marketing",
+      "description": "Lush green plant symbolizing growth.",
+      "imageUrl": "https://picsum.photos/seed/rec-proj-1/400/225",
+      "imageHint": "plant growth"
+    },
+    {
+      "id": "dashboard-project-energy",
+      "description": "Several potted plants on a shelf.",
+      "imageUrl": "https://picsum.photos/seed/rec-proj-2/400/225",
+      "imageHint": "potted plants"
+    },
+    {
+      "id": "dashboard-project-education",
+      "description": "Close up of a monstera leaf.",
+      "imageUrl": "https://picsum.photos/seed/rec-proj-3/400/225",
+      "imageHint": "monstera leaf"
+    },
+    {
+      "id": "dashboard-opencall-ux",
+      "description": "Abstract shapes representing UX design.",
+      "imageUrl": "https://picsum.photos/seed/opencall-1/128/128",
+      "imageHint": "abstract design"
+    },
+    {
+      "id": "dashboard-opencall-frontend",
+      "description": "Abstract representation of code or a computer screen.",
+      "imageUrl": "https://picsum.photos/seed/opencall-2/128/128",
+      "imageHint": "code screen"
+    },
+    {
+      "id": "dashboard-event-design",
+      "description": "People in a workshop setting.",
+      "imageUrl": "https://picsum.photos/seed/event-1/80/80",
+      "imageHint": "workshop collaboration"
+    },
+    {
+      "id": "dashboard-event-networking",
+      "description": "People mingling at a networking event.",
+      "imageUrl": "https://picsum.photos/seed/event-2/80/80",
+      "imageHint": "networking event"
+    },
+    {
+      "id": "dashboard-event-ceo",
+      "description": "A person giving a presentation on a stage.",
+      "imageUrl": "https://picsum.photos/seed/event-3/80/80",
+      "imageHint": "presentation stage"
     }
   ]
 }
